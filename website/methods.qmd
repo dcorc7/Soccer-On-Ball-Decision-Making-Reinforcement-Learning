@@ -1,0 +1,69 @@
+---
+title: Methods
+---
+
+Our reinforcement learning framework models soccer decision-making as a sequential control problem, where each on-ball event corresponds to a state, the selected action determines ball progression, and a reward is computed based on changes in expected match outcome. Training occurs offline, meaning the agent solely learns from historical EPL events rather than interacting with a live simulator. This aligns well with the nature of real match data. High-quality trajectories exist, but real-time environment rollouts are not possible.
+
+---
+
+## Offline RL Approach: Implicit Q-Learning (IQL)
+
+We use Implicit Q-Learning (IQL) to train the policy directly from offline event trajectories. Traditional Q-learning can overestimate unseen actions in offline settings, leading to instability and unrealistic action selection. IQL addresses this by decoupling value estimation from behavior cloning, improving robustness when interacting only with static datasets.
+
+### Key components of IQL:
+
+- **Value network (V-network):** Estimates state value using expectile regression rather than max-Q, preventing Q-value inflation
+- **Q-network (Twin Q critics):** Trained to minimize TD error using offline transitions `(s, a, r, s')`
+- **Actor network (Policy):** Trained using Advantage-Weighted Behavior Cloning (AWBC) 
+  - Actions with high advantage are imitated more strongly  
+  - Poor actions receive weaker imitation weight  
+
+This enables the agent to learn what humans do when it works, not just behavioral imitation.
+
+---
+
+## Neural Network Architecture
+
+All networks in IQL share a similar architecture: a feedforward Artificial Neural Network (ANN) with two dense hidden layers. The model receives a 130-dimensional state vector, processes contextual match information, and generates:
+
+1. Value estimates (V-network)  
+2. Q-value estimates for actions (Critic)  
+3. Policy logits predicting `(action_type, target_x, target_y)`  
+
+### Model Specs:
+
+| Component | Architecture |
+|----------|--------------|
+| Input | 130-dim event state |
+| Hidden Layers | 2 × 512 neurons, ReLU activation |
+| Output Heads | `V(s)` , `Q(s,a)` , and Policy logits |
+| Action Format | `(action_type, x_cell, y_cell)` |
+| Total Discrete Actions | 2700 possible actions |
+
+The policy head is factorized into three output branches:
+
+1. Action Type: 3 logits (Pass, Dribble, Shot)
+2. X Target: 30 logits
+3. Y Target: 30 logits
+
+This structure allows spatial decision reasoning without requiring pixel-like continuous control.
+
+---
+
+## IQL Training Cycle
+
+The pipeline below illustrates how transitions sampled from the offline dataset update the policy:
+
+```{mermaid}
+flowchart TD
+
+A["Offline Soccer Dataset<br/>(states, actions, rewards, next states)"] --> B["Q-Network Update<br/>TD Learning from (s,a,r,s')"]
+A --> C["V-Network Update<br/>Expectile Regression"]
+A --> D["Actor / Policy Update<br/>Advantage-Weighted Behavior Cloning"]
+
+B --> D
+C --> D
+
+D --> E["Updated Policy π(a|s)"]
+E --> A
+```

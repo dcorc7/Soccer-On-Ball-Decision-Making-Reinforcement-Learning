@@ -1,0 +1,173 @@
+---
+title: Results
+---
+
+---
+title: Results
+---
+
+# Results
+
+The goal of evaluation was to compare the behavior of the learned policy to real-world event trajectories and analyze how spatial reward structure shaped decision-making. Two IQL-trained policies were analyzed after ~1000 training iterations. While both models learned coherent ball movement behavior, they expressed different stylistic tendencies, particularly in how aggressively they progressed possession forward.
+
+---
+
+## 1. Policy Target Distribution
+
+To understand the spatial tendencies of each policy, we generated heatmaps showing the frequency of predicted target locations across all events in the offline dataset.
+
+### Policy 1 — Conservative, Possession-Oriented
+
+![Policy 1 Target Heatmap](./assets/img/policy_state_1_target_heatmap_norm.png){width=60%}
+
+Policy 1 shows a heavy concentration of actions directed laterally and backward, especially near the midfield line. The model consistently prefers safe passing outlets rather than aggressive penetration into the attacking third. This aligns with the reward structure, maintaining possession and avoiding risky turnovers often yields stable expected point returns.
+
+**Key Observations:**
+
+- Actions cluster near the halfway line and wide channels
+- Rarely targets central attacking zones
+- No shooting behavior emerged, policy strongly favors passing
+
+---
+
+### Policy 2 — More Forward-Leaning Behavior
+
+![Policy 2 Target Heatmap](./assets/img/policy_state_2_target_heatmap_norm.png){width=60%}
+
+Policy 2 shows increased willingness to move into more dangerous advanced spaces. Although still pass-oriented, target selection demonstrates more forward progression, especially near wide attacking regions and just inside the box.
+
+**Key Observations:**
+
+- Higher concentration of midfield → attacking third progression
+- Expanded movement into forward wide zones
+- Still cautious in central penalty area, but more vertically oriented than Policy 1
+
+Policy 2, while not aggressively attacking, represents an evolution toward meaningful goal-directed play.
+
+---
+
+## 2. Real vs Policy Sequence Comparison
+
+To evaluate decision coherence, we compare real match sequences to predicted policy actions. In each plot below:
+
+🟢 **start point**  
+🔴 **end of sequence**  
+⚪ **actual actions taken in the match**  
+🔵 **policy-selected pass**  
+🔺 **policy-selected shot**  
+🟩 **policy-selected dribble**
+
+---
+
+### Policy 1 — Conservative, Possession-Oriented Patterning
+
+:::: {.columns}
+::: {.column width="50%"}
+![Sequence 103 — Policy 1](./assets/img/sequence_103_policy_1.png)
+:::
+
+::: {.column width="50%"}
+![Sequence 68524 — Policy 1](./assets/img/sequence_68524_policy_1.png)
+:::
+::::
+
+:::: {.columns}
+::: {.column width="50%"}
+![Sequence 96343 — Policy 1](./assets/img/sequence_96343_policy_1.png)
+:::
+
+::: {.column width="50%"}
+![Sequence 137190 — Policy 1](./assets/img/sequence_137190_policy_1.png)
+:::
+::::
+
+Across all sequences, Policy 1 consistently exhibits low-risk circulation behavior, favoring safe passing options even when attacking opportunities exist. Key tendencies observed across the 2×2 subplot include:
+
+**Cross-Sequence Insights:**
+
+- Backwards or lateral passing dominates, even when a forward option appears viable.
+- Actions typically move the ball toward touchlines or deeper areas, rather than central progression.
+- When under pressure, the policy chooses safety-first retention routes, rarely attempting play-breaking actions.
+- No sequences produce a shot attempt, reflecting the model’s learned belief that maintaining possession yields higher expected point value than riskier goal progression.
+- Transition phases are slow and methodical, mirroring a ball-retention philosophy rather than chance creation strategy.
+
+In effect, Policy 1 behaves like a low-block possession recycling unit, prioritizing stability over vertical penetration, which is a direct behavioral output of the win-probability reward which rarely rewarded immediate shooting or high-risk progressions.
+
+---
+
+### Policy 2 — More Progressive, Forward-Minded Action Preference
+
+:::: {.columns}
+::: {.column width="50%"}
+![Sequence 103 — Policy 2](./assets/img/sequence_103_policy_2.png)
+:::
+
+::: {.column width="50%"}
+![Sequence 68524 — Policy 2](./assets/img/sequence_68524_policy_2.png)
+:::
+::::
+
+:::: {.columns}
+::: {.column width="50%"}
+![Sequence 96343 — Policy 2](./assets/img/sequence_96343_policy_2.png)
+:::
+
+::: {.column width="50%"}
+![Sequence 137190 — Policy 2](./assets/img/sequence_137190_policy_2.png)
+:::
+::::
+
+Policy 2 subplots reveal a noticeably different decision-making signature. While still pass-dominant and conservative overall, the model exhibits greater forward momentum and a higher willingness to probe space beyond the defensive third.
+
+**Cross-Sequence Insights:**
+
+- Pass targets more frequently extend beyond midfield and into half-spaces, especially in transition sequences.
+- In attacking regions, the model shows some willingness to progress toward goal, though it still avoids taking shots outright.
+- When presented with multiple options, Policy 2 often selects moderately aggressive vertical lanes, rather than default safety passes.
+- Wide channels remain popular as safe outlets, but meaningful attempts to break lines emerge periodically, particularly in counterattack sequences.
+- Compared to Policy 1, Policy 2 resembles a midfield progression engine, gradually pushing possession into more dangerous locations.
+
+While not yet adventurous enough to replicate real attacking decision-making fully, Policy 2 demonstrates a clear behavioral shift toward constructive forward play, indicating that modest policy improvements arise even under the same reward formulation.
+
+
+---
+
+# Conclusion & Future Work
+
+Both offline RL policies learned meaningful behavior, but neither demonstrated strong scoring initiative due to reward optimization favoring expected point gain from possession stability rather than goal generation. Policy 1 reflects a low-risk ball circulation identity, while Policy 2 begins to show progressive attacking behavior.
+
+---
+
+## Limitations
+
+- Rare shot actions → reward may under-incentivize shooting
+- No teammate spatial encoding → model lacks awareness of passing lanes & player positioning
+- Action space limited to *(pass, dribble, shot)* without contextual subtypes (through-ball, cross, lofted pass…)
+- Offline RL constrained by distribution of training data, rare patterns are hard to learn
+
+---
+
+## Future Directions
+
+To push the model toward human-like offensive play:
+
+1. **Reward Revision**
+   
+   - Increase terminal value for goals and dangerous progression
+   - Penalize corner trapping and lateral stagnation
+  
+2. **State Expansion**
+   - Include teammate/opponent tracking positions
+   - Encode spatial pressure vectors & passing lane accessibility
+  
+3. **Action Space Refinement**
+   - Add pass subtypes, shot context, lob/ground, long/short
+  
+4. **Transformer or LSTM Temporal Modeling**
+   - Capture long-term build-up play more effectively
+  
+5. **Self-Play or Offline-to-Online Finetuning**
+   - Encourage exploration beyond event distribution
+
+---
+

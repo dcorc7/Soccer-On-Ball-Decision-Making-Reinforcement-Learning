@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Data
+data/cleaned_data
+data/raw_data
+data/models/wp_reward_model/knn_reward/
+data/offline_dataset.jsonl
+
+# Test files
+test.ipynb

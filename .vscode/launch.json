@@ -1,0 +1,110 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python Debugger: build_datasets.py (ratings)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/build_datasets.py",
+            "console": "integratedTerminal",
+            "args": ["--build_ratings"]
+        },
+        {
+            "name": "Python Debugger: build_datasets.py (on-field players)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/build_datasets.py",
+            "console": "integratedTerminal",
+            "args": ["--build_on_field_players"]
+        },
+        {
+            "name": "Python Debugger: build_datasets.py (Master)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/build_datasets.py",
+            "console": "integratedTerminal",
+            "args": ["--build_master", "--reward_type", "pxt", "--model_type", "random_forest"]
+        },
+        {
+            "name": "Python Debugger: build_datasets.py (Sequenced)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/build_datasets.py",
+            "console": "integratedTerminal",
+            "args": ["--build_sequenced"]
+        },
+        {
+            "name": "Python Debugger: build_datasets.py (ALL)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/build_datasets.py",
+            "console": "integratedTerminal",
+            "args": ["--build_ratings", "--build_master", "--build_sequenced", "--reward_type", "wp", "--model_type", "random_forest"]
+        },
+        {
+            "name": "Python Debugger: Reward Model",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/train_reward_model.py",
+            "console": "integratedTerminal",
+            "args": ["--model_type", "knn", "--build_dataset"]
+        },
+        {
+            "name": "Python Debugger: IQL Training (Quick Test)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/modeling/iql.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "args": [
+                "--num-iterations", "3",
+                "--num-parts", "3",
+                "--num-env-runners", "1",
+                "--train-batch-size", "128",
+                "--checkpoint-freq", "2",
+                "--max-events", "5000"
+            ],
+            "justMyCode": false,
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            }
+        },
+        {
+            "name": "Python Debugger: IQL Training (Full)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/modeling/iql.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "args": [
+                "--num-iterations", "1000",
+                "--num-parts", "230",
+                "--num-env-runners", "2",
+                "--train-batch-size", "2000",
+                "--learning-rate", "1e-4",
+                "--checkpoint-freq", "10",
+                "--max-events", "2000000"
+            ],
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            }
+        },
+        {
+            "name": "Python Debugger: IQL Evaluation",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/modeling/iql.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "args": [
+                "--evaluate",
+                "--checkpoint-path", "checkpoints/iql_soccer/checkpoint_000010",
+                "--num-eval-episodes", "5",
+                "--num-parts", "5"
+            ],
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            }
+        }
+    ]
+}

@@ -1,0 +1,24 @@
+---
+title: Optimizing Soccer On-Ball Decision Making With Reinforcement Learning
+---
+
+# Introduction
+
+Soccer is a fast, fluid sport where the value of a decision changes every second. A pass that is safe in one moment might be risky in another, and a dribble that seems dangerous could be the best option when momentum is building. Traditional analytics, especially models like Expected Threat (xT), evaluate field positions as if every possession exists in isolation. They assign static values to areas of the pitch, but cannot reason about evolving context such as pressure, fatigue, tactical shifts, scoreline urgency, or the buildup of a sequence. To address this gap, our project builds a reinforcement learning framework that learns on-ball decision making directly from real EPL matches, capturing transitions across sequences rather than isolated events.
+
+# Motivation
+
+Teams don’t just want to score, they want to win. Most soccer metrics reward actions that increase scoring probability without reflecting match outcome or strategic preference. Leading by one goal in the 90th minute is very different from trailing in the first half, yet xT treats these scenarios similarly. We wanted to model decision-making in a way that considers score state, momentum, game context, and long-term consequences.
+
+To do this, we built:
+
+- Context-aware state representations using 130+ features
+- Win-probability–based rewards instead of goal-based event scoring
+- Offline Reinforcement Learning (RL) training using Implicit Q-Learning (IQL)
+- Pass / Shot / Dribble actions directed toward discrete field coordinates
+
+By creating rewards with expected match outcome rather than shot creation alone, the agent learns to prioritize possession security, progression, or aggression depending on state. This methodology aims to evaluates risk like a real player.
+
+# Github Repository
+
+The Github repository hosting all code for this project can be found [here](https://github.com/dcorc7/Soccer-On-Ball-Decision-Making-Using-Reinforcement-Learning)

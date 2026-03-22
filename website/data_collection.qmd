@@ -1,0 +1,109 @@
+---
+title: Data Collection & Preprocessing 
+---
+
+# Overview
+
+This page summarizes the process of collecting, merging, and preparing event-level soccer data for model training. Our goal was to construct context-aware state representations and offline RL trajectories that reflect real in-match decision dynamics. This required integrating multiple raw data sources, cleaning player identity records, building possession sequences, engineering features, and generating rewards for each event.
+
+---
+
+
+# Data Collection
+
+We aggregate data from several sources to construct the final event dataset:
+
+| Data Source | Content Included |
+|------------|------------------|
+| **Impect Event Data** | Event-level match logs including passes, dribbles, duels, interceptions, set pieces, recoveries, outcomes |
+| **Lineups & Substitution Logs** | Starting XI, replacements, minutes played, player role tracking |
+| **Match Metadata** | Final result, team identities, season, home/away state |
+| **FIFA Ratings Data** | Player attributes (overall, shooting, passing, dribbling, physicality), team strength attributes |
+| **Field Coordinates** | Start & end XY standardized and discretized to 30×30 grid |
+
+We collected two full EPL seasons of event data, totaling:
+
+- ~2,000,000+ individual events
+- 760 matches
+- ~160k possession sequences after segmentation
+- 130 state features per event**
+
+---
+
+## Dataset
+
+Each row in the final dataset represents a single on-ball event at a moment in time, enhances with contextual features useful for decision-making.
+
+**Example feature groups include:**
+
+- Event info — event number, action type, sequence markers  
+- Ball & spatial features — start/end location grids, adjusted coordinates  
+- Player attributes — rating, physicality, dominant foot, positional role  
+- Team context — team ID, opponent ID, team strength ratings  
+- Match context — time, score differential, pressure, opponents nearby  
+
+> The complete list of features can be found in Appendix I of the final report.  
+> Each state vector is 130 dimensions after one-hot encoding & normalization. 
+
+
+# Data Preprocessing
+
+The raw data required extensive preprocessing before use in reinforcement learning.
+
+### Key Processing Steps:
+
+### 1. **Event Cleaning**
+- Remove irrelevant columns
+- Standardize column naming format
+- Filter only possession-relevant actions
+
+### 2. **Coordinate Standardization**
+- Convert raw XY into normalized 30×30 field grid
+- Model actions as → `(action_type, end_x, end_y)`  
+- Enables 2700 discrete possible actions
+
+### 3. **Player Identity & Ratings Merge**
+- Merged FIFA ratings → improved state representation
+- Resolved name mismatches using nickname rules + RapidFuzz similarity
+- Achieved successful mapping for ~730+ players
+
+### 4. **Sequence Construction**
+We segment matches into **possession trajectories** that behave like RL episodes.
+
+**Sequence begins when:** kickoff, free kick, throw-in, corner, etc  
+**Sequence ends when:** foul, interception, out of play, red card, final whistle  
+
+Average ~13 events per possession sequence.
+
+### 5. **Reward Generation**
+Instead of goals, we assign **win-probability reward per event**:
+
+```
+Reward = ExpectedPoints(t+1) – ExpectedPoints(t)
+```
+
+Expected points are derived using a Random Forest win/draw/loss model.  
+This produces dense rewards, removing the sparse-reward problem of goal-based RL. 
+
+## Spatial Reward Distribution
+
+Below is the heatmap visualizing average reward across the pitch over all events and starting positions:
+
+![Average Reward Heatmap](./assets/img/policy_state_1_avg_reward_by_field_position_heatmap.png){width=60%}
+
+This visualization highlights an important outcome from preprocessing and reward modeling. Warmer regions represent areas where actions tend to increase expected points, while cooler regions correspond to low-reward or neutral decision zones.
+
+**Key observations:**
+
+- High-value regions concentrate inside and just outside the opponent penalty box
+- Wide areas near the attacking third also show elevated reward levels
+- Defensive and middle thirds remain mostly low-reward, reflecting real-game risk–reward balance
+- Occasional blue pockets in defensive zones reflect negative expected point swings following turnovers or unsuccessful progression
+
+This structure validates the reward model, as it naturally favors actions that move play into threatening attacking zones while penalizing risky defensive decisions. This reward distribution later influences agent behavior, shaping whether policies become conservative or aggressive in possession.
+
+---
+
+# Data Source
+
+Data used in this project can be found [here]()

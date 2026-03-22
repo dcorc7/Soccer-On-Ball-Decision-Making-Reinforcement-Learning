@@ -1,0 +1,107 @@
+[
+  {
+    "objectID": "results.html",
+    "href": "results.html",
+    "title": "Results",
+    "section": "",
+    "text": "The goal of evaluation was to compare the behavior of the learned policy to real-world event trajectories and analyze how spatial reward structure shaped decision-making. Two IQL-trained policies were analyzed after ~1000 training iterations. While both models learned coherent ball movement behavior, they expressed different stylistic tendencies, particularly in how aggressively they progressed possession forward.\n\n\n\nTo understand the spatial tendencies of each policy, we generated heatmaps showing the frequency of predicted target locations across all events in the offline dataset.\n\n\n\n\n\nPolicy 1 Target Heatmap\n\n\nPolicy 1 shows a heavy concentration of actions directed laterally and backward, especially near the midfield line. The model consistently prefers safe passing outlets rather than aggressive penetration into the attacking third. This aligns with the reward structure, maintaining possession and avoiding risky turnovers often yields stable expected point returns.\nKey Observations:\n\nActions cluster near the halfway line and wide channels\nRarely targets central attacking zones\nNo shooting behavior emerged, policy strongly favors passing\n\n\n\n\n\n\n\n\nPolicy 2 Target Heatmap\n\n\nPolicy 2 shows increased willingness to move into more dangerous advanced spaces. Although still pass-oriented, target selection demonstrates more forward progression, especially near wide attacking regions and just inside the box.\nKey Observations:\n\nHigher concentration of midfield → attacking third progression\nExpanded movement into forward wide zones\nStill cautious in central penalty area, but more vertically oriented than Policy 1\n\nPolicy 2, while not aggressively attacking, represents an evolution toward meaningful goal-directed play.\n\n\n\n\n\nTo evaluate decision coherence, we compare real match sequences to predicted policy actions. In each plot below:\n🟢 start point\n🔴 end of sequence\n⚪ actual actions taken in the match\n🔵 policy-selected pass\n🔺 policy-selected shot\n🟩 policy-selected dribble\n\n\n\n\n\n\n\n\nSequence 103 — Policy 1\n\n\n\n\n\n\nSequence 68524 — Policy 1\n\n\n\n\n\n\n\n\n\nSequence 96343 — Policy 1\n\n\n\n\n\n\nSequence 137190 — Policy 1\n\n\n\n\nAcross all sequences, Policy 1 consistently exhibits low-risk circulation behavior, favoring safe passing options even when attacking opportunities exist. Key tendencies observed across the 2×2 subplot include:\nCross-Sequence Insights:\n\nBackwards or lateral passing dominates, even when a forward option appears viable.\nActions typically move the ball toward touchlines or deeper areas, rather than central progression.\nWhen under pressure, the policy chooses safety-first retention routes, rarely attempting play-breaking actions.\nNo sequences produce a shot attempt, reflecting the model’s learned belief that maintaining possession yields higher expected point value than riskier goal progression.\nTransition phases are slow and methodical, mirroring a ball-retention philosophy rather than chance creation strategy.\n\nIn effect, Policy 1 behaves like a low-block possession recycling unit, prioritizing stability over vertical penetration, which is a direct behavioral output of the win-probability reward which rarely rewarded immediate shooting or high-risk progressions.\n\n\n\n\n\n\n\n\n\nSequence 103 — Policy 2\n\n\n\n\n\n\nSequence 68524 — Policy 2\n\n\n\n\n\n\n\n\n\nSequence 96343 — Policy 2\n\n\n\n\n\n\nSequence 137190 — Policy 2\n\n\n\n\nPolicy 2 subplots reveal a noticeably different decision-making signature. While still pass-dominant and conservative overall, the model exhibits greater forward momentum and a higher willingness to probe space beyond the defensive third.\nCross-Sequence Insights:\n\nPass targets more frequently extend beyond midfield and into half-spaces, especially in transition sequences.\nIn attacking regions, the model shows some willingness to progress toward goal, though it still avoids taking shots outright.\nWhen presented with multiple options, Policy 2 often selects moderately aggressive vertical lanes, rather than default safety passes.\nWide channels remain popular as safe outlets, but meaningful attempts to break lines emerge periodically, particularly in counterattack sequences.\nCompared to Policy 1, Policy 2 resembles a midfield progression engine, gradually pushing possession into more dangerous locations.\n\nWhile not yet adventurous enough to replicate real attacking decision-making fully, Policy 2 demonstrates a clear behavioral shift toward constructive forward play, indicating that modest policy improvements arise even under the same reward formulation."
+  },
+  {
+    "objectID": "results.html#policy-target-distribution",
+    "href": "results.html#policy-target-distribution",
+    "title": "Results",
+    "section": "",
+    "text": "To understand the spatial tendencies of each policy, we generated heatmaps showing the frequency of predicted target locations across all events in the offline dataset.\n\n\n\n\n\nPolicy 1 Target Heatmap\n\n\nPolicy 1 shows a heavy concentration of actions directed laterally and backward, especially near the midfield line. The model consistently prefers safe passing outlets rather than aggressive penetration into the attacking third. This aligns with the reward structure, maintaining possession and avoiding risky turnovers often yields stable expected point returns.\nKey Observations:\n\nActions cluster near the halfway line and wide channels\nRarely targets central attacking zones\nNo shooting behavior emerged, policy strongly favors passing\n\n\n\n\n\n\n\n\nPolicy 2 Target Heatmap\n\n\nPolicy 2 shows increased willingness to move into more dangerous advanced spaces. Although still pass-oriented, target selection demonstrates more forward progression, especially near wide attacking regions and just inside the box.\nKey Observations:\n\nHigher concentration of midfield → attacking third progression\nExpanded movement into forward wide zones\nStill cautious in central penalty area, but more vertically oriented than Policy 1\n\nPolicy 2, while not aggressively attacking, represents an evolution toward meaningful goal-directed play."
+  },
+  {
+    "objectID": "results.html#real-vs-policy-sequence-comparison",
+    "href": "results.html#real-vs-policy-sequence-comparison",
+    "title": "Results",
+    "section": "",
+    "text": "To evaluate decision coherence, we compare real match sequences to predicted policy actions. In each plot below:\n🟢 start point\n🔴 end of sequence\n⚪ actual actions taken in the match\n🔵 policy-selected pass\n🔺 policy-selected shot\n🟩 policy-selected dribble\n\n\n\n\n\n\n\n\nSequence 103 — Policy 1\n\n\n\n\n\n\nSequence 68524 — Policy 1\n\n\n\n\n\n\n\n\n\nSequence 96343 — Policy 1\n\n\n\n\n\n\nSequence 137190 — Policy 1\n\n\n\n\nAcross all sequences, Policy 1 consistently exhibits low-risk circulation behavior, favoring safe passing options even when attacking opportunities exist. Key tendencies observed across the 2×2 subplot include:\nCross-Sequence Insights:\n\nBackwards or lateral passing dominates, even when a forward option appears viable.\nActions typically move the ball toward touchlines or deeper areas, rather than central progression.\nWhen under pressure, the policy chooses safety-first retention routes, rarely attempting play-breaking actions.\nNo sequences produce a shot attempt, reflecting the model’s learned belief that maintaining possession yields higher expected point value than riskier goal progression.\nTransition phases are slow and methodical, mirroring a ball-retention philosophy rather than chance creation strategy.\n\nIn effect, Policy 1 behaves like a low-block possession recycling unit, prioritizing stability over vertical penetration, which is a direct behavioral output of the win-probability reward which rarely rewarded immediate shooting or high-risk progressions.\n\n\n\n\n\n\n\n\n\nSequence 103 — Policy 2\n\n\n\n\n\n\nSequence 68524 — Policy 2\n\n\n\n\n\n\n\n\n\nSequence 96343 — Policy 2\n\n\n\n\n\n\nSequence 137190 — Policy 2\n\n\n\n\nPolicy 2 subplots reveal a noticeably different decision-making signature. While still pass-dominant and conservative overall, the model exhibits greater forward momentum and a higher willingness to probe space beyond the defensive third.\nCross-Sequence Insights:\n\nPass targets more frequently extend beyond midfield and into half-spaces, especially in transition sequences.\nIn attacking regions, the model shows some willingness to progress toward goal, though it still avoids taking shots outright.\nWhen presented with multiple options, Policy 2 often selects moderately aggressive vertical lanes, rather than default safety passes.\nWide channels remain popular as safe outlets, but meaningful attempts to break lines emerge periodically, particularly in counterattack sequences.\nCompared to Policy 1, Policy 2 resembles a midfield progression engine, gradually pushing possession into more dangerous locations.\n\nWhile not yet adventurous enough to replicate real attacking decision-making fully, Policy 2 demonstrates a clear behavioral shift toward constructive forward play, indicating that modest policy improvements arise even under the same reward formulation."
+  },
+  {
+    "objectID": "results.html#limitations",
+    "href": "results.html#limitations",
+    "title": "Results",
+    "section": "Limitations",
+    "text": "Limitations\n\nRare shot actions → reward may under-incentivize shooting\nNo teammate spatial encoding → model lacks awareness of passing lanes & player positioning\nAction space limited to (pass, dribble, shot) without contextual subtypes (through-ball, cross, lofted pass…)\nOffline RL constrained by distribution of training data, rare patterns are hard to learn"
+  },
+  {
+    "objectID": "results.html#future-directions",
+    "href": "results.html#future-directions",
+    "title": "Results",
+    "section": "Future Directions",
+    "text": "Future Directions\nTo push the model toward human-like offensive play:\n\nReward Revision\n\nIncrease terminal value for goals and dangerous progression\nPenalize corner trapping and lateral stagnation\n\nState Expansion\n\nInclude teammate/opponent tracking positions\nEncode spatial pressure vectors & passing lane accessibility\n\nAction Space Refinement\n\nAdd pass subtypes, shot context, lob/ground, long/short\n\nTransformer or LSTM Temporal Modeling\n\nCapture long-term build-up play more effectively\n\nSelf-Play or Offline-to-Online Finetuning\n\nEncourage exploration beyond event distribution"
+  },
+  {
+    "objectID": "presentation.html",
+    "href": "presentation.html",
+    "title": "Final Presentation",
+    "section": "",
+    "text": "Back to top"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Optimizing Soccer On-Ball Decision Making With Reinforcement Learning",
+    "section": "",
+    "text": "Introduction\nSoccer is a fast, fluid sport where the value of a decision changes every second. A pass that is safe in one moment might be risky in another, and a dribble that seems dangerous could be the best option when momentum is building. Traditional analytics, especially models like Expected Threat (xT), evaluate field positions as if every possession exists in isolation. They assign static values to areas of the pitch, but cannot reason about evolving context such as pressure, fatigue, tactical shifts, scoreline urgency, or the buildup of a sequence. To address this gap, our project builds a reinforcement learning framework that learns on-ball decision making directly from real EPL matches, capturing transitions across sequences rather than isolated events.\n\n\nMotivation\nTeams don’t just want to score, they want to win. Most soccer metrics reward actions that increase scoring probability without reflecting match outcome or strategic preference. Leading by one goal in the 90th minute is very different from trailing in the first half, yet xT treats these scenarios similarly. We wanted to model decision-making in a way that considers score state, momentum, game context, and long-term consequences.\nTo do this, we built:\n\nContext-aware state representations using 130+ features\nWin-probability–based rewards instead of goal-based event scoring\nOffline Reinforcement Learning (RL) training using Implicit Q-Learning (IQL)\nPass / Shot / Dribble actions directed toward discrete field coordinates\n\nBy creating rewards with expected match outcome rather than shot creation alone, the agent learns to prioritize possession security, progression, or aggression depending on state. This methodology aims to evaluates risk like a real player.\n\n\nGithub Repository\nThe Github repository hosting all code for this project can be found here\n\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "data_collection.html",
+    "href": "data_collection.html",
+    "title": "Data Collection & Preprocessing",
+    "section": "",
+    "text": "This page summarizes the process of collecting, merging, and preparing event-level soccer data for model training. Our goal was to construct context-aware state representations and offline RL trajectories that reflect real in-match decision dynamics. This required integrating multiple raw data sources, cleaning player identity records, building possession sequences, engineering features, and generating rewards for each event."
+  },
+  {
+    "objectID": "data_collection.html#dataset",
+    "href": "data_collection.html#dataset",
+    "title": "Data Collection & Preprocessing",
+    "section": "Dataset",
+    "text": "Dataset\nEach row in the final dataset represents a single on-ball event at a moment in time, enhances with contextual features useful for decision-making.\nExample feature groups include:\n\nEvent info — event number, action type, sequence markers\n\nBall & spatial features — start/end location grids, adjusted coordinates\n\nPlayer attributes — rating, physicality, dominant foot, positional role\n\nTeam context — team ID, opponent ID, team strength ratings\n\nMatch context — time, score differential, pressure, opponents nearby\n\n\nThe complete list of features can be found in Appendix I of the final report.\nEach state vector is 130 dimensions after one-hot encoding & normalization."
+  },
+  {
+    "objectID": "data_collection.html#spatial-reward-distribution",
+    "href": "data_collection.html#spatial-reward-distribution",
+    "title": "Data Collection & Preprocessing",
+    "section": "Spatial Reward Distribution",
+    "text": "Spatial Reward Distribution\nBelow is the heatmap visualizing average reward across the pitch over all events and starting positions:\n\n\n\nAverage Reward Heatmap\n\n\nThis visualization highlights an important outcome from preprocessing and reward modeling. Warmer regions represent areas where actions tend to increase expected points, while cooler regions correspond to low-reward or neutral decision zones.\nKey observations:\n\nHigh-value regions concentrate inside and just outside the opponent penalty box\nWide areas near the attacking third also show elevated reward levels\nDefensive and middle thirds remain mostly low-reward, reflecting real-game risk–reward balance\nOccasional blue pockets in defensive zones reflect negative expected point swings following turnovers or unsuccessful progression\n\nThis structure validates the reward model, as it naturally favors actions that move play into threatening attacking zones while penalizing risky defensive decisions. This reward distribution later influences agent behavior, shaping whether policies become conservative or aggressive in possession."
+  },
+  {
+    "objectID": "methods.html",
+    "href": "methods.html",
+    "title": "Methods",
+    "section": "",
+    "text": "Our reinforcement learning framework models soccer decision-making as a sequential control problem, where each on-ball event corresponds to a state, the selected action determines ball progression, and a reward is computed based on changes in expected match outcome. Training occurs offline, meaning the agent solely learns from historical EPL events rather than interacting with a live simulator. This aligns well with the nature of real match data. High-quality trajectories exist, but real-time environment rollouts are not possible."
+  },
+  {
+    "objectID": "methods.html#offline-rl-approach-implicit-q-learning-iql",
+    "href": "methods.html#offline-rl-approach-implicit-q-learning-iql",
+    "title": "Methods",
+    "section": "Offline RL Approach: Implicit Q-Learning (IQL)",
+    "text": "Offline RL Approach: Implicit Q-Learning (IQL)\nWe use Implicit Q-Learning (IQL) to train the policy directly from offline event trajectories. Traditional Q-learning can overestimate unseen actions in offline settings, leading to instability and unrealistic action selection. IQL addresses this by decoupling value estimation from behavior cloning, improving robustness when interacting only with static datasets.\n\nKey components of IQL:\n\nValue network (V-network): Estimates state value using expectile regression rather than max-Q, preventing Q-value inflation\nQ-network (Twin Q critics): Trained to minimize TD error using offline transitions (s, a, r, s')\nActor network (Policy): Trained using Advantage-Weighted Behavior Cloning (AWBC)\n\nActions with high advantage are imitated more strongly\n\nPoor actions receive weaker imitation weight\n\n\nThis enables the agent to learn what humans do when it works, not just behavioral imitation."
+  },
+  {
+    "objectID": "methods.html#neural-network-architecture",
+    "href": "methods.html#neural-network-architecture",
+    "title": "Methods",
+    "section": "Neural Network Architecture",
+    "text": "Neural Network Architecture\nAll networks in IQL share a similar architecture: a feedforward Artificial Neural Network (ANN) with two dense hidden layers. The model receives a 130-dimensional state vector, processes contextual match information, and generates:\n\nValue estimates (V-network)\n\nQ-value estimates for actions (Critic)\n\nPolicy logits predicting (action_type, target_x, target_y)\n\n\nModel Specs:\n\n\n\nComponent\nArchitecture\n\n\n\n\nInput\n130-dim event state\n\n\nHidden Layers\n2 × 512 neurons, ReLU activation\n\n\nOutput Heads\nV(s) , Q(s,a) , and Policy logits\n\n\nAction Format\n(action_type, x_cell, y_cell)\n\n\nTotal Discrete Actions\n2700 possible actions\n\n\n\nThe policy head is factorized into three output branches:\n\nAction Type: 3 logits (Pass, Dribble, Shot)\nX Target: 30 logits\nY Target: 30 logits\n\nThis structure allows spatial decision reasoning without requiring pixel-like continuous control."
+  },
+  {
+    "objectID": "methods.html#iql-training-cycle",
+    "href": "methods.html#iql-training-cycle",
+    "title": "Methods",
+    "section": "IQL Training Cycle",
+    "text": "IQL Training Cycle\nThe pipeline below illustrates how transitions sampled from the offline dataset update the policy:\n\n\n\n\n\nflowchart TD\n\nA[\"Offline Soccer Dataset&lt;br/&gt;(states, actions, rewards, next states)\"] --&gt; B[\"Q-Network Update&lt;br/&gt;TD Learning from (s,a,r,s')\"]\nA --&gt; C[\"V-Network Update&lt;br/&gt;Expectile Regression\"]\nA --&gt; D[\"Actor / Policy Update&lt;br/&gt;Advantage-Weighted Behavior Cloning\"]\n\nB --&gt; D\nC --&gt; D\n\nD --&gt; E[\"Updated Policy π(a|s)\"]\nE --&gt; A"
+  },
+  {
+    "objectID": "report.html",
+    "href": "report.html",
+    "title": "Final Report",
+    "section": "",
+    "text": "Back to top"
+  }
+]
