@@ -21,4 +21,4 @@ By creating rewards with expected match outcome rather than shot creation alone,
 
 # Github Repository
 
-The Github repository hosting all code for this project can be found [here](https://github.com/dcorc7/Soccer-On-Ball-Decision-Making-Using-Reinforcement-Learning)
+The Github repository hosting all code for this project can be found [here](https://github.com/dcorc7/Soccer-On-Ball-Decision-Making-Reinforcement-Learning)
